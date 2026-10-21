@@ -1,0 +1,193 @@
+import React, { useState, useEffect } from 'react';
+import { X, Plus, Minus, ShoppingBag, Check } from 'lucide-react';
+import { Product } from '../types';
+import { useCart } from '../context/CartContext';
+
+interface ProductDetailModalProps {
+  product: Product | null;
+  onClose: () => void;
+}
+
+export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product, onClose }) => {
+  const { addToCart } = useCart();
+  const [selectedPackIndex, setSelectedPackIndex] = useState(0);
+  const [quantity, setQuantity] = useState(1);
+  const [isAdded, setIsAdded] = useState(false);
+
+  useEffect(() => {
+    if (product) {
+      setSelectedPackIndex(product.defaultPackIndex || 0);
+      setQuantity(1);
+      setIsAdded(false);
+    }
+  }, [product]);
+
+  if (!product) return null;
+
+  const selectedPack = product.packSizes[selectedPackIndex] || product.packSizes[0];
+  const totalPrice = selectedPack.price * quantity;
+
+  const handleAddToCart = () => {
+    addToCart(product, selectedPack.size, selectedPack.price, quantity);
+    setIsAdded(true);
+    setTimeout(() => {
+      setIsAdded(false);
+      onClose();
+    }, 900);
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      {/* Backdrop */}
+      <div
+        className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity animate-fadeIn"
+        onClick={onClose}
+        aria-hidden="true"
+      />
+
+      {/* Sheet / Modal Container */}
+      <div className="relative w-full sm:max-w-md bg-[#FFFCF4] text-[#54221A] rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden z-10 max-h-[90vh] flex flex-col animate-slideUp border border-[#D9A441]/40">
+        
+        {/* Sticky Close Button */}
+        <button
+          onClick={onClose}
+          aria-label="Close product view"
+          className="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-black/40 text-white hover:bg-black/60 flex items-center justify-center transition-colors shadow-md"
+        >
+          <X className="w-5 h-5" />
+        </button>
+
+        {/* Scrollable Content */}
+        <div className="overflow-y-auto p-4 sm:p-6 space-y-4">
+          
+          {/* Image */}
+          <div className="w-full aspect-[4/3] rounded-xl overflow-hidden bg-[#FFF7E8] border border-[#D9A441]/30 relative">
+            <img
+              src={product.image}
+              alt={product.name}
+              className="w-full h-full object-cover"
+            />
+            {product.badge && (
+              <span className="absolute top-3 left-3 bg-[#4B0808] text-[#F2C45E] text-xs font-semibold px-2.5 py-1 rounded-md border border-[#D9A441]/40 shadow-sm">
+                {product.badge}
+              </span>
+            )}
+          </div>
+
+          {/* Title & Category */}
+          <div>
+            <div className="flex items-center justify-between text-xs text-[#54221A]/70 mb-1">
+              <span className="uppercase tracking-wider font-medium text-[#4B0808]">
+                {product.categoryLabel}
+              </span>
+              <span className="text-[#25D366] font-medium">● {product.availability}</span>
+            </div>
+
+            <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#350505]">
+              {product.name}
+            </h2>
+
+            <p className="mt-2 text-xs sm:text-sm text-[#54221A]/85 leading-relaxed font-normal">
+              {product.fullDescription}
+            </p>
+          </div>
+
+          {/* Pack Size Selector */}
+          <div>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-[#4B0808] mb-2">
+              Select Pack Size:
+            </label>
+            <div className="grid grid-cols-1 gap-2">
+              {product.packSizes.map((pack, idx) => {
+                const isSelected = selectedPackIndex === idx;
+                return (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setSelectedPackIndex(idx)}
+                    className={`flex items-center justify-between p-3 rounded-xl border text-left transition-all ${
+                      isSelected
+                        ? 'border-[#4B0808] bg-[#FFF7E8] ring-1 ring-[#4B0808] shadow-xs'
+                        : 'border-[#D9A441]/40 bg-[#FFFDF9] hover:border-[#D9A441]'
+                    }`}
+                  >
+                    <div className="flex items-center space-x-2.5">
+                      <div
+                        className={`w-4 h-4 rounded-full border flex items-center justify-center ${
+                          isSelected ? 'border-[#4B0808] bg-[#4B0808]' : 'border-gray-400'
+                        }`}
+                      >
+                        {isSelected && <div className="w-1.5 h-1.5 rounded-full bg-[#F2C45E]" />}
+                      </div>
+                      <span className="text-sm font-medium text-[#350505]">{pack.size}</span>
+                    </div>
+                    <span className="font-sans font-extrabold text-sm sm:text-base text-[#4B0808]">
+                      ₹{pack.price}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Quantity Selector */}
+          <div className="flex items-center justify-between py-2 border-t border-b border-[#D9A441]/20">
+            <span className="text-xs sm:text-sm font-medium text-[#54221A]">Quantity:</span>
+            <div className="flex items-center space-x-3 bg-[#FFF7E8] border border-[#D9A441]/40 rounded-xl p-1">
+              <button
+                onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                aria-label="Decrease quantity"
+                className="w-8 h-8 rounded-lg bg-[#FFFCF4] flex items-center justify-center text-[#4B0808] hover:bg-[#FFFDF9] active:scale-95 transition-all shadow-xs"
+              >
+                <Minus className="w-3.5 h-3.5" />
+              </button>
+              <span className="w-6 text-center font-sans font-extrabold text-sm text-[#350505]">
+                {quantity}
+              </span>
+              <button
+                onClick={() => setQuantity((q) => q + 1)}
+                aria-label="Increase quantity"
+                className="w-8 h-8 rounded-lg bg-[#FFFCF4] flex items-center justify-center text-[#4B0808] hover:bg-[#FFFDF9] active:scale-95 transition-all shadow-xs"
+              >
+                <Plus className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+
+          {product.isDemoData && (
+            <p className="text-[11px] text-[#54221A]/60 italic text-center">
+              Sample catalogue entry. Prices & availability will be verified upon order request.
+            </p>
+          )}
+
+        </div>
+
+        {/* Bottom CTA Bar */}
+        <div className="p-4 bg-[#FFF7E8] border-t border-[#D9A441]/30">
+          <button
+            onClick={handleAddToCart}
+            disabled={isAdded}
+            className={`w-full py-3.5 px-4 rounded-xl font-medium text-sm sm:text-base flex items-center justify-center space-x-2 transition-all shadow-maroon-sm focus:outline-none focus:ring-2 focus:ring-[#D9A441] ${
+              isAdded
+                ? 'bg-[#25D366] text-white'
+                : 'bg-gradient-to-r from-[#4B0808] to-[#350505] hover:from-[#641010] hover:to-[#4B0808] text-[#F2C45E]'
+            }`}
+          >
+            {isAdded ? (
+              <>
+                <Check className="w-5 h-5 stroke-[2.5]" />
+                <span>Added to Cart!</span>
+              </>
+            ) : (
+              <>
+                <ShoppingBag className="w-4 h-4 text-[#F2C45E]" />
+                <span>Add to Cart • <span className="font-sans font-bold">₹{totalPrice}</span></span>
+              </>
+            )}
+          </button>
+        </div>
+
+      </div>
+    </div>
+  );
+};
