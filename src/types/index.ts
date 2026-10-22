@@ -10,8 +10,14 @@ export interface Category {
 export interface ProductPackSize {
   size: string;
   price: number;
+  originalPrice?: number;
   inStock: boolean;
   weightLabel?: string;
+}
+
+export interface ProductMedia {
+  type: 'image' | 'video';
+  url: string;
 }
 
 export interface Product {
@@ -22,6 +28,8 @@ export interface Product {
   shortDescription: string;
   fullDescription: string;
   image: string;
+  media?: ProductMedia[];
+  video?: string;
   packSizes: ProductPackSize[];
   defaultPackIndex: number;
   availability: 'Freshly Prepared' | 'In Stock' | 'Limited Festive Batch';

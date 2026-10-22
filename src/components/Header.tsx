@@ -73,8 +73,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMenu, onOpenSearch, onOpen
 
         <div className="max-w-6xl mx-auto px-4 py-2 flex items-center justify-between">
           
-          {/* Left: Hamburger Menu */}
-          <div className="flex items-center">
+          {/* Left: Hamburger Menu & Official Naivedhyam Logo */}
+          <div className="flex items-center space-x-2 sm:space-x-3">
             <button
               onClick={onOpenMenu}
               aria-label="Open Navigation Menu"
@@ -82,19 +82,16 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMenu, onOpenSearch, onOpen
             >
               <Menu className="w-6 h-6 stroke-[2]" />
             </button>
-          </div>
 
-          {/* Center: Official Naivedhyam Logo (Seamlessly blending with Maroon background) */}
-          <div className="flex-1 flex justify-center items-center px-2">
             <a
               href="/"
-              className="flex items-center justify-center focus:outline-none focus:ring-1 focus:ring-[#D9A441] rounded-lg p-0.5"
+              className="flex items-center focus:outline-none focus:ring-1 focus:ring-[#D9A441] rounded-lg p-0.5"
               aria-label="Naivedhyam Home"
             >
               <img
                 src="/assets/logo.png"
                 alt="Naivedhyam — Traditional Indian Sweets & Karam"
-                className="h-12 sm:h-14 md:h-16 w-auto object-contain drop-shadow"
+                className="h-10 sm:h-12 md:h-14 w-auto object-contain drop-shadow"
               />
             </a>
           </div>

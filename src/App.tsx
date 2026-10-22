@@ -49,10 +49,9 @@ export const AppContent: React.FC = () => {
       : products.filter(
         (p) =>
           p.category === selectedCategory ||
-          (selectedCategory === 'deals' && (p.badge?.includes('Best Seller') || p.category === 'deals')) ||
+          (selectedCategory === 'deals' && (p.isFeatured || p.badge?.includes('Best Seller') || p.badge?.includes('Hit'))) ||
           (selectedCategory === 'sweets' && p.category === 'sweets') ||
-          (selectedCategory === 'snacks' && p.category === 'snacks') ||
-          (selectedCategory === 'gift-store' && p.category === 'gift-store')
+          ((selectedCategory === 'karam' || selectedCategory === 'snacks') && p.category === 'karam')
       );
 
   const handleShopScroll = () => {

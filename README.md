@@ -138,7 +138,7 @@ export const brandConfig: BrandConfig = {
 
 ---
 
-## 🍬 Adding Products and Updating Prices
+## Adding Products and Updating Prices
 
 Open [src/data/products.ts](src/data/products.ts). Each product entry follows this structure:
 

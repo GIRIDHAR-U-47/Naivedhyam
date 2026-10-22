@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Plus, Minus, ShoppingBag, Check } from 'lucide-react';
+import { X, Plus, Minus, ShoppingBag, Check, Play } from 'lucide-react';
 import { Product } from '../types';
 import { useCart } from '../context/CartContext';
 
@@ -13,12 +13,14 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
   const [selectedPackIndex, setSelectedPackIndex] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const [isAdded, setIsAdded] = useState(false);
+  const [activeMediaIndex, setActiveMediaIndex] = useState(0);
 
   useEffect(() => {
     if (product) {
       setSelectedPackIndex(product.defaultPackIndex || 0);
       setQuantity(1);
       setIsAdded(false);
+      setActiveMediaIndex(0);
     }
   }, [product]);
 
@@ -26,6 +28,13 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
 
   const selectedPack = product.packSizes[selectedPackIndex] || product.packSizes[0];
   const totalPrice = selectedPack.price * quantity;
+
+  const mediaList =
+    product.media && product.media.length > 0
+      ? product.media
+      : [{ type: 'image' as const, url: product.image }];
+
+  const currentMedia = mediaList[activeMediaIndex] || mediaList[0];
 
   const handleAddToCart = () => {
     addToCart(product, selectedPack.size, selectedPack.price, quantity);
@@ -60,19 +69,56 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
         {/* Scrollable Content */}
         <div className="overflow-y-auto p-4 sm:p-6 space-y-4">
           
-          {/* Image */}
+          {/* Main Media (Image or Video) */}
           <div className="w-full aspect-[4/3] rounded-xl overflow-hidden bg-[#FFF7E8] border border-[#D9A441]/30 relative">
-            <img
-              src={product.image}
-              alt={product.name}
-              className="w-full h-full object-cover"
-            />
+            {currentMedia.type === 'video' ? (
+              <video
+                src={currentMedia.url}
+                controls
+                autoPlay
+                playsInline
+                className="w-full h-full object-cover bg-black"
+              />
+            ) : (
+              <img
+                src={currentMedia.url}
+                alt={product.name}
+                className="w-full h-full object-cover"
+              />
+            )}
             {product.badge && (
               <span className="absolute top-3 left-3 bg-[#4B0808] text-[#F2C45E] text-xs font-semibold px-2.5 py-1 rounded-md border border-[#D9A441]/40 shadow-sm">
                 {product.badge}
               </span>
             )}
           </div>
+
+          {/* Media Thumbnails if multiple media items */}
+          {mediaList.length > 1 && (
+            <div className="flex items-center space-x-2 overflow-x-auto pb-1">
+              {mediaList.map((m, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setActiveMediaIndex(idx)}
+                  className={`relative w-14 h-14 rounded-lg overflow-hidden border-2 shrink-0 transition-all ${
+                    activeMediaIndex === idx
+                      ? 'border-[#4B0808] ring-2 ring-[#D9A441] scale-102'
+                      : 'border-[#D9A441]/40 opacity-70 hover:opacity-100'
+                  }`}
+                >
+                  {m.type === 'video' ? (
+                    <div className="w-full h-full bg-[#350505] flex flex-col items-center justify-center text-white">
+                      <Play className="w-4 h-4 fill-[#F2C45E] text-[#F2C45E]" />
+                      <span className="text-[9px] font-bold text-[#F2C45E]">Video</span>
+                    </div>
+                  ) : (
+                    <img src={m.url} alt="" className="w-full h-full object-cover" />
+                  )}
+                </button>
+              ))}
+            </div>
+          )}
 
           {/* Title & Category */}
           <div>
@@ -121,9 +167,19 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
                       </div>
                       <span className="text-sm font-medium text-[#350505]">{pack.size}</span>
                     </div>
-                    <span className="font-sans font-extrabold text-sm sm:text-base text-[#4B0808]">
-                      ₹{pack.price}
-                    </span>
+                    <div className="flex items-center space-x-2 font-sans">
+                      {pack.originalPrice && (
+                        <span className="text-gray-400 line-through text-xs font-normal">
+                          Rs. {pack.originalPrice}
+                        </span>
+                      )}
+                      <span className="font-extrabold text-sm sm:text-base text-[#4B0808]">
+                        Rs. {pack.price}
+                      </span>
+                      <span className="text-[10px] font-bold text-[#005A43] bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
+                        {pack.originalPrice ? Math.round(((pack.originalPrice - pack.price) / pack.originalPrice) * 100) : 20}% OFF
+                      </span>
+                    </div>
                   </button>
                 );
               })}

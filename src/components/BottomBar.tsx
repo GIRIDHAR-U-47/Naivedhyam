@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, Gift, Award } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
 import { CategoryId } from '../types';
 
 interface BottomBarProps {
@@ -22,26 +22,24 @@ export const BottomBar: React.FC<BottomBarProps> = ({ onSelectTab, currentCatego
         <span className="text-[11px] tracking-tight">New Arrivals</span>
       </button>
 
-      {/* Gifting Tab */}
+      {/* Karam Tab */}
       <button
-        onClick={() => onSelectTab('gift-store')}
+        onClick={() => onSelectTab('karam')}
         className={`flex flex-col items-center space-y-1 transition-colors ${
-          currentCategory === 'gift-store' ? 'text-[#4B0808] font-bold' : 'text-[#54221A]/70 hover:text-[#4B0808]'
+          currentCategory === 'karam' ? 'text-[#4B0808] font-bold' : 'text-[#54221A]/70 hover:text-[#4B0808]'
         }`}
       >
-        <Gift className="w-4 h-4 text-[#D9A441]" />
-        <span className="text-[11px] tracking-tight">Gifting</span>
+        <span className="text-[11px] tracking-tight">Karam</span>
       </button>
 
-      {/* Best Sellers Tab */}
+      {/* Sweets Tab */}
       <button
         onClick={() => onSelectTab('sweets')}
         className={`flex flex-col items-center space-y-1 transition-colors ${
           currentCategory === 'sweets' ? 'text-[#4B0808] font-bold' : 'text-[#54221A]/70 hover:text-[#4B0808]'
         }`}
       >
-        <Award className="w-4 h-4 text-[#D9A441]" />
-        <span className="text-[11px] tracking-tight">Best Sellers</span>
+        <span className="text-[11px] tracking-tight">Sweets</span>
       </button>
 
     </nav>

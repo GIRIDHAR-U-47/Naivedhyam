@@ -115,9 +115,16 @@ export const SearchDrawer: React.FC<SearchDrawerProps> = ({
                       <h4 className="font-serif font-bold text-sm text-[#350505] truncate">
                         {item.name}
                       </h4>
-                      <span className="font-sans font-bold text-sm text-[#4B0808] shrink-0 ml-2">
-                        ₹{item.packSizes[0].price}
-                      </span>
+                      <div className="flex items-center space-x-1.5 shrink-0 ml-2 font-sans">
+                        {item.packSizes[0].originalPrice && (
+                          <span className="text-gray-400 line-through text-xs font-normal">
+                            Rs. {item.packSizes[0].originalPrice}
+                          </span>
+                        )}
+                        <span className="font-bold text-sm text-[#4B0808]">
+                          Rs. {item.packSizes[0].price}
+                        </span>
+                      </div>
                     </div>
                     <p className="text-xs text-[#54221A]/70 line-clamp-1">
                       {item.shortDescription}
