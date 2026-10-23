@@ -12,56 +12,28 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMenu, onOpenSearch, onOpen
   const { totalItems, setIsCartOpen } = useCart();
 
   const announcementMessage =
-    "Special deal is going on and make your order to get the order confirmed!";
+    "Fresh Batch, Limited Quantities! Place Your Order Today Before We Sell Out! ✨";
+  const secondaryAnnouncement =
+    "Handcrafted with Pure Desi Ghee • Delivered Fresh Daily";
 
   return (
     <header className="sticky top-0 z-40 w-full transition-all">
-      {/* Top Full-Width Continuous Running Marquee Banner (No Rounded Box) */}
+      {/* Top Full-Width Continuous Running Marquee Banner */}
       <div className="bg-[#240202] text-[#F2C45E] py-2 overflow-hidden border-b border-[#D9A441]/40 shadow-xs select-none">
         <div className="flex w-max animate-marquee space-x-8 text-[11px] sm:text-xs font-semibold tracking-wide">
-
-          {/* Segment 1 */}
-          <div className="flex items-center space-x-4">
-            <span className="flex items-center space-x-1.5 text-[#FFFDF9]">
-              <span>✨</span>
-              <span>{announcementMessage}</span>
-            </span>
-            <span className="text-[#D9A441]">✦</span>
-            <span className="flex items-center space-x-1.5 text-[#F2C45E]">
-              <span>🪔</span>
-              <span>Handcrafted with Pure Desi Ghee • Delivered Fresh Daily</span>
-            </span>
-            <span className="text-[#D9A441]">✦</span>
-          </div>
-
-          {/* Segment 2 (Repeated for seamless loop) */}
-          <div className="flex items-center space-x-4">
-            <span className="flex items-center space-x-1.5 text-[#FFFDF9]">
-              <span>✨</span>
-              <span>{announcementMessage}</span>
-            </span>
-            <span className="text-[#D9A441]">✦</span>
-            <span className="flex items-center space-x-1.5 text-[#F2C45E]">
-              <span>🪔</span>
-              <span>Handcrafted with Pure Desi Ghee • Delivered Fresh Daily</span>
-            </span>
-            <span className="text-[#D9A441]">✦</span>
-          </div>
-
-          {/* Segment 3 */}
-          <div className="flex items-center space-x-4">
-            <span className="flex items-center space-x-1.5 text-[#FFFDF9]">
-              <span>✨</span>
-              <span>{announcementMessage}</span>
-            </span>
-            <span className="text-[#D9A441]">✦</span>
-            <span className="flex items-center space-x-1.5 text-[#F2C45E]">
-              <span>🪔</span>
-              <span>Handcrafted with Pure Desi Ghee • Delivered Fresh Daily</span>
-            </span>
-            <span className="text-[#D9A441]">✦</span>
-          </div>
-
+          {[1, 2, 3, 4].map((item) => (
+            <div key={item} className="flex items-center space-x-4 shrink-0">
+              <span className="flex items-center space-x-1.5 text-[#FFFDF9]">
+                <span>{announcementMessage}</span>
+              </span>
+              <span className="text-[#D9A441]">✦</span>
+              <span className="flex items-center space-x-1.5 text-[#F2C45E]">
+                <span>🪔</span>
+                <span>{secondaryAnnouncement}</span>
+              </span>
+              <span className="text-[#D9A441]">✦</span>
+            </div>
+          ))}
         </div>
       </div>
 
