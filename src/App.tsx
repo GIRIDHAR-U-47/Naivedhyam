@@ -3,7 +3,6 @@ import { Header } from './components/Header';
 import { MobileMenu } from './components/MobileMenu';
 import { CategoryScroll } from './components/CategoryScroll';
 import { Hero } from './components/Hero';
-import { PromoBanner } from './components/PromoBanner';
 import { ProductCard } from './components/ProductCard';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { SearchDrawer } from './components/SearchDrawer';
@@ -49,7 +48,7 @@ export const AppContent: React.FC = () => {
       : products.filter(
         (p) =>
           p.category === selectedCategory ||
-          (selectedCategory === 'deals' && (p.isFeatured || p.badge?.includes('Best Seller') || p.badge?.includes('Hit'))) ||
+          (selectedCategory === 'deals' && !p.isOutOfStock && (p.isFeatured || p.badge?.includes('Best Seller') || p.badge?.includes('Hit'))) ||
           (selectedCategory === 'sweets' && p.category === 'sweets') ||
           ((selectedCategory === 'karam' || selectedCategory === 'snacks') && p.category === 'karam')
       );
@@ -117,9 +116,6 @@ export const AppContent: React.FC = () => {
           selectedCategory={selectedCategory}
           onSelectCategory={handleSelectCategory}
         />
-
-        {/* WhatsApp Ordering Exclusive Banner & Carousel Dots */}
-        <PromoBanner onCtaClick={handleShopScroll} />
 
         {/* 7: Product Section Header matching reference */}
         <section id="catalog" className="max-w-6xl mx-auto px-4 pt-4 pb-10">

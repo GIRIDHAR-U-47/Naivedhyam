@@ -42,6 +42,10 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [cart]);
 
   const addToCart = (product: Product, packSize: string, price: number, quantity = 1) => {
+    if (product.isOutOfStock || product.availability === 'Out of Stock') {
+      return;
+    }
+
     const itemId = `${product.id}-${packSize}`;
 
     setCart((prevCart) => {

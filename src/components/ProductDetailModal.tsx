@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { X, Plus, Minus, ShoppingBag, Check, Play } from 'lucide-react';
+import { X, Plus, Minus, ShoppingBag, Check, Play, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Product } from '../types';
 import { useCart } from '../context/CartContext';
 
@@ -17,7 +17,9 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
 
   useEffect(() => {
     if (product) {
-      setSelectedPackIndex(product.defaultPackIndex || 0);
+      const default1kgIndex = product.packSizes.findIndex((p) => p.size === '1kg');
+      const initialPackIndex = default1kgIndex !== -1 ? default1kgIndex : (product.defaultPackIndex ?? 0);
+      setSelectedPackIndex(initialPackIndex);
       setQuantity(1);
       setIsAdded(false);
       setActiveMediaIndex(0);
@@ -27,6 +29,11 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
   if (!product) return null;
 
   const selectedPack = product.packSizes[selectedPackIndex] || product.packSizes[0];
+  const isOutOfStock = Boolean(
+    product.isOutOfStock ||
+    product.availability === 'Out of Stock' ||
+    !selectedPack.inStock
+  );
   const totalPrice = selectedPack.price * quantity;
 
   const mediaList =
@@ -37,6 +44,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
   const currentMedia = mediaList[activeMediaIndex] || mediaList[0];
 
   const handleAddToCart = () => {
+    if (isOutOfStock) return;
     addToCart(product, selectedPack.size, selectedPack.price, quantity);
     setIsAdded(true);
     setTimeout(() => {
@@ -87,9 +95,40 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
               />
             )}
             {product.badge && (
-              <span className="absolute top-3 left-3 bg-[#4B0808] text-[#F2C45E] text-xs font-semibold px-2.5 py-1 rounded-md border border-[#D9A441]/40 shadow-sm">
+              <span className="absolute top-3 left-3 bg-[#4B0808] text-[#F2C45E] text-xs font-semibold px-2.5 py-1 rounded-md border border-[#D9A441]/40 shadow-sm z-10">
                 {product.badge}
               </span>
+            )}
+
+            {/* Next and Previous Arrow Buttons on the photo */}
+            {mediaList.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setActiveMediaIndex((prev) => (prev === 0 ? mediaList.length - 1 : prev - 1));
+                  }}
+                  aria-label="Previous photo"
+                  className="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-black/60 hover:bg-black/85 text-white flex items-center justify-center transition-all shadow-lg active:scale-90 border border-white/30 backdrop-blur-xs cursor-pointer"
+                >
+                  <ChevronLeft className="w-5 h-5 stroke-[2.5]" />
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setActiveMediaIndex((prev) => (prev === mediaList.length - 1 ? 0 : prev + 1));
+                  }}
+                  aria-label="Next photo"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-black/60 hover:bg-black/85 text-white flex items-center justify-center transition-all shadow-lg active:scale-90 border border-white/30 backdrop-blur-xs cursor-pointer"
+                >
+                  <ChevronRight className="w-5 h-5 stroke-[2.5]" />
+                </button>
+                <div className="absolute bottom-2.5 right-2.5 z-20 bg-black/65 backdrop-blur-xs text-white text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-white/20 shadow-xs pointer-events-none">
+                  {activeMediaIndex + 1} / {mediaList.length}
+                </div>
+              </>
             )}
           </div>
 
@@ -126,7 +165,9 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
               <span className="uppercase tracking-wider font-medium text-[#4B0808]">
                 {product.categoryLabel}
               </span>
-              <span className="text-[#25D366] font-medium">● {product.availability}</span>
+              <span className={isOutOfStock ? 'text-red-600 font-bold' : 'text-[#25D366] font-medium'}>
+                ● {isOutOfStock ? 'Out of Stock' : product.availability}
+              </span>
             </div>
 
             <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#350505]">
@@ -150,9 +191,12 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
                   <button
                     key={idx}
                     type="button"
+                    disabled={isOutOfStock}
                     onClick={() => setSelectedPackIndex(idx)}
                     className={`flex items-center justify-between p-3 rounded-xl border text-left transition-all ${
-                      isSelected
+                      isOutOfStock
+                        ? 'border-gray-200 bg-gray-50 opacity-60 cursor-not-allowed'
+                        : isSelected
                         ? 'border-[#4B0808] bg-[#FFF7E8] ring-1 ring-[#4B0808] shadow-xs'
                         : 'border-[#D9A441]/40 bg-[#FFFDF9] hover:border-[#D9A441]'
                     }`}
@@ -189,9 +233,10 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
           {/* Quantity Selector */}
           <div className="flex items-center justify-between py-2 border-t border-b border-[#D9A441]/20">
             <span className="text-xs sm:text-sm font-medium text-[#54221A]">Quantity:</span>
-            <div className="flex items-center space-x-3 bg-[#FFF7E8] border border-[#D9A441]/40 rounded-xl p-1">
+            <div className={`flex items-center space-x-3 bg-[#FFF7E8] border border-[#D9A441]/40 rounded-xl p-1 ${isOutOfStock ? 'opacity-50 pointer-events-none' : ''}`}>
               <button
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                disabled={isOutOfStock}
                 aria-label="Decrease quantity"
                 className="w-8 h-8 rounded-lg bg-[#FFFCF4] flex items-center justify-center text-[#4B0808] hover:bg-[#FFFDF9] active:scale-95 transition-all shadow-xs"
               >
@@ -202,6 +247,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
               </span>
               <button
                 onClick={() => setQuantity((q) => q + 1)}
+                disabled={isOutOfStock}
                 aria-label="Increase quantity"
                 className="w-8 h-8 rounded-lg bg-[#FFFCF4] flex items-center justify-center text-[#4B0808] hover:bg-[#FFFDF9] active:scale-95 transition-all shadow-xs"
               >
@@ -220,27 +266,37 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
 
         {/* Bottom CTA Bar */}
         <div className="p-4 bg-[#FFF7E8] border-t border-[#D9A441]/30">
-          <button
-            onClick={handleAddToCart}
-            disabled={isAdded}
-            className={`w-full py-3.5 px-4 rounded-xl font-medium text-sm sm:text-base flex items-center justify-center space-x-2 transition-all shadow-maroon-sm focus:outline-none focus:ring-2 focus:ring-[#D9A441] ${
-              isAdded
-                ? 'bg-[#25D366] text-white'
-                : 'bg-gradient-to-r from-[#4B0808] to-[#350505] hover:from-[#641010] hover:to-[#4B0808] text-[#F2C45E]'
-            }`}
-          >
-            {isAdded ? (
-              <>
-                <Check className="w-5 h-5 stroke-[2.5]" />
-                <span>Added to Cart!</span>
-              </>
-            ) : (
-              <>
-                <ShoppingBag className="w-4 h-4 text-[#F2C45E]" />
-                <span>Add to Cart • <span className="font-sans font-bold">₹{totalPrice}</span></span>
-              </>
-            )}
-          </button>
+          {isOutOfStock ? (
+            <button
+              type="button"
+              disabled
+              className="w-full py-3.5 px-4 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center space-x-2 bg-gray-200 text-gray-500 border border-gray-300 cursor-not-allowed shadow-none"
+            >
+              <span>Currently Out of Stock</span>
+            </button>
+          ) : (
+            <button
+              onClick={handleAddToCart}
+              disabled={isAdded}
+              className={`w-full py-3.5 px-4 rounded-xl font-medium text-sm sm:text-base flex items-center justify-center space-x-2 transition-all shadow-maroon-sm focus:outline-none focus:ring-2 focus:ring-[#D9A441] ${
+                isAdded
+                  ? 'bg-[#25D366] text-white'
+                  : 'bg-gradient-to-r from-[#4B0808] to-[#350505] hover:from-[#641010] hover:to-[#4B0808] text-[#F2C45E]'
+              }`}
+            >
+              {isAdded ? (
+                <>
+                  <Check className="w-5 h-5 stroke-[2.5]" />
+                  <span>Added to Cart!</span>
+                </>
+              ) : (
+                <>
+                  <ShoppingBag className="w-4 h-4 text-[#F2C45E]" />
+                  <span>Add to Cart • <span className="font-sans font-bold">₹{totalPrice}</span></span>
+                </>
+              )}
+            </button>
+          )}
         </div>
 
       </div>

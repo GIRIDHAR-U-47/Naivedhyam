@@ -129,11 +129,21 @@ export const SearchDrawer: React.FC<SearchDrawerProps> = ({
                     <p className="text-xs text-[#54221A]/70 line-clamp-1">
                       {item.shortDescription}
                     </p>
-                    <span className="inline-block mt-0.5 text-[10px] text-[#25D366] font-medium">
-                      ● {item.availability}
+                    <span
+                      className={`inline-block mt-0.5 text-[10px] font-medium ${
+                        item.isOutOfStock ? 'text-red-600 font-bold' : 'text-[#25D366]'
+                      }`}
+                    >
+                      ● {item.isOutOfStock ? 'Out of Stock' : item.availability}
                     </span>
                   </div>
-                  <ShoppingBag className="w-4 h-4 text-[#4B0808]/60 shrink-0" />
+                  {item.isOutOfStock ? (
+                    <span className="text-[10px] font-bold text-red-700 bg-red-50 border border-red-200 px-1.5 py-0.5 rounded shrink-0">
+                      Sold Out
+                    </span>
+                  ) : (
+                    <ShoppingBag className="w-4 h-4 text-[#4B0808]/60 shrink-0" />
+                  )}
                 </div>
               ))}
             </div>

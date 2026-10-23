@@ -69,7 +69,7 @@ export const Footer: React.FC<FooterProps> = ({
             <div className="flex flex-col space-y-1 text-xs text-[#FFF7E8]/90 text-center md:text-left pt-1">
               <div className="flex items-start justify-center md:justify-start space-x-2">
                 <MapPin className="w-4 h-4 text-[#D9A441] shrink-0 mt-0.5" />
-                <span><strong className="text-[#F2C45E]">Shop at:</strong> Kumbakonam (Cloud Kitchen)</span>
+                <span><strong className="text-[#F2C45E]">Shop at:</strong>Cloud Kitchen</span>
               </div>
               <div className="flex items-start justify-center md:justify-start space-x-2 text-[#FFF7E8]">
                 <span className="w-4 text-center">🚚</span>
@@ -86,7 +86,7 @@ export const Footer: React.FC<FooterProps> = ({
                 aria-label="Instagram profile"
               >
                 <Instagram className="w-4 h-4" />
-                <span>@naivedhyam.sweets</span>
+                <span>@NA</span>
               </a>
             </div>
           </div>

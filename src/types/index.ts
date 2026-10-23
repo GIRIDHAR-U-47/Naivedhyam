@@ -32,11 +32,12 @@ export interface Product {
   video?: string;
   packSizes: ProductPackSize[];
   defaultPackIndex: number;
-  availability: 'Freshly Prepared' | 'In Stock' | 'Limited Festive Batch';
+  availability: 'Freshly Prepared' | 'In Stock' | 'Limited Festive Batch' | 'Out of Stock';
   isFeatured: boolean;
   isSignature?: boolean;
   badge?: string;
   isDemoData?: boolean;
+  isOutOfStock?: boolean;
 }
 
 export interface CartItem {

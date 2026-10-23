@@ -19,7 +19,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMenu, onOpenSearch, onOpen
       {/* Top Full-Width Continuous Running Marquee Banner (No Rounded Box) */}
       <div className="bg-[#240202] text-[#F2C45E] py-2 overflow-hidden border-b border-[#D9A441]/40 shadow-xs select-none">
         <div className="flex w-max animate-marquee space-x-8 text-[11px] sm:text-xs font-semibold tracking-wide">
-          
+
           {/* Segment 1 */}
           <div className="flex items-center space-x-4">
             <span className="flex items-center space-x-1.5 text-[#FFFDF9]">
@@ -67,12 +67,12 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMenu, onOpenSearch, onOpen
 
       {/* Main Navigation Bar - Deep Maroon Background Matching the Logo */}
       <div className="relative bg-[#350505] text-[#F2C45E] border-b border-[#D9A441]/40 shadow-maroon-md">
-        
+
         {/* Festive Hanging Fairy Lights Motif */}
         <div className="absolute top-0 left-0 right-0 h-2 bg-[radial-gradient(#F2C45E_1.5px,transparent_1.5px)] bg-[size:16px_16px] opacity-30 pointer-events-none" />
 
         <div className="max-w-6xl mx-auto px-4 py-2 flex items-center justify-between">
-          
+
           {/* Left: Hamburger Menu & Official Naivedhyam Logo */}
           <div className="flex items-center space-x-2 sm:space-x-3">
             <button
@@ -89,7 +89,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMenu, onOpenSearch, onOpen
               aria-label="Naivedhyam Home"
             >
               <img
-                src="/assets/logo.png"
+                src="/assets/logo1.png"
                 alt="Naivedhyam — Traditional Indian Sweets & Karam"
                 className="h-10 sm:h-12 md:h-14 w-auto object-contain drop-shadow"
               />
