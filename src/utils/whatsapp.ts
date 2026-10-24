@@ -36,12 +36,12 @@ export const generateWhatsAppMessage = ({
   const deliveryChargeText =
     formData.orderType === 'pickup'
       ? '₹0 (Shop Pickup: Kumbakonam Cloud Kitchen)'
-      : 'To be confirmed (Delivery: All over Tamil Nadu)';
+      : 'To be confirmed (Delivery: Koustubham, Thiruvidaimaruthur Only)';
 
   const orderTypeLabel =
     formData.orderType === 'pickup'
       ? 'Shop Pickup — Kumbakonam (Cloud Kitchen)'
-      : 'Home Delivery — All over Tamil Nadu';
+      : 'Home Delivery — Koustubham, Thiruvidaimaruthur Only';
 
   const addressDetails =
     formData.orderType === 'delivery'

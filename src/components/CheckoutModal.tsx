@@ -180,52 +180,14 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             )}
           </div>
 
-          {/* Delivery or Pickup Toggle */}
-          <div>
-            <label className="block text-xs font-semibold text-[#4B0808] uppercase tracking-wider mb-2">
-              Order Type <span className="text-red-700">*</span>
-            </label>
-            <div className="grid grid-cols-2 gap-3">
-              <button
-                type="button"
-                onClick={() => setFormData({ ...formData, orderType: 'delivery' })}
-                className={`flex items-center justify-center space-x-2 py-2.5 px-3 rounded-xl border text-xs sm:text-sm font-medium transition-all ${
-                  formData.orderType === 'delivery'
-                    ? 'bg-[#4B0808] text-[#F2C45E] border-[#4B0808] shadow-xs'
-                    : 'bg-white text-[#54221A] border-[#D9A441]/50 hover:border-[#D9A441]'
-                }`}
-              >
-                <Truck className="w-4 h-4" />
-                <span>Delivery (All over Tamil Nadu)</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setFormData({ ...formData, orderType: 'pickup' })}
-                className={`flex items-center justify-center space-x-2 py-2.5 px-3 rounded-xl border text-xs sm:text-sm font-medium transition-all ${
-                  formData.orderType === 'pickup'
-                    ? 'bg-[#4B0808] text-[#F2C45E] border-[#4B0808] shadow-xs'
-                    : 'bg-white text-[#54221A] border-[#D9A441]/50 hover:border-[#D9A441]'
-                }`}
-              >
-                <Store className="w-4 h-4" />
-                <span>Shop at: Kumbakonam</span>
-              </button>
-            </div>
-            {formData.orderType === 'pickup' && (
-              <div className="mt-2.5 p-3 bg-white rounded-xl border border-[#D9A441]/40 text-xs text-[#54221A] flex items-center space-x-2 animate-fadeIn">
-                <Store className="w-4 h-4 text-[#4B0808] shrink-0" />
-                <div>
-                  <span className="font-bold text-[#350505]">Shop at: Kumbakonam (Cloud Kitchen)</span>
-                  <p className="text-[11px] text-[#54221A]/80">Pickup freshly prepared sweets directly from our cloud kitchen.</p>
-                </div>
-              </div>
-            )}
+          {/* Delivery Notice */}
+          <div className="p-3 bg-[#FFF7E8] rounded-xl border border-[#D9A441]/60 text-xs text-[#4B0808] flex items-center space-x-2">
+            <span className="text-base shrink-0">📍</span>
+            <span className="font-bold">Delivery Available Only at Koustubham, Thiruvidaimaruthur.</span>
           </div>
 
-          {/* Address Fields for Delivery */}
-          {formData.orderType === 'delivery' && (
-            <div className="space-y-3 pt-1 border-t border-[#D9A441]/20 animate-fadeIn">
+          {/* Address Fields */}
+          <div className="space-y-3 pt-1 border-t border-[#D9A441]/20">
               <div>
                 <label className="block text-xs font-semibold text-[#4B0808] uppercase tracking-wider mb-1">
                   Delivery Address <span className="text-red-700">*</span>
@@ -268,33 +230,20 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 )}
               </div>
             </div>
-          )}
 
-          {/* Optional Fields: Date & Time */}
-          <div className="grid grid-cols-2 gap-3 pt-1 border-t border-[#D9A441]/20">
+          {/* Preferred Date */}
+          <div className="pt-1 border-t border-[#D9A441]/20">
             <div>
               <label className="flex items-center space-x-1 text-xs font-semibold text-[#4B0808] uppercase tracking-wider mb-1">
                 <Calendar className="w-3.5 h-3.5" />
-                <span>Preferred Date</span>
+                <span>Preferred Date (5 Nov – 8 Nov)</span>
               </label>
               <input
                 type="date"
+                min="2026-11-05"
+                max="2026-11-08"
                 value={formData.preferredDate}
                 onChange={(e) => setFormData({ ...formData, preferredDate: e.target.value })}
-                className="w-full px-3 py-2 rounded-xl border border-[#D9A441]/50 bg-white text-xs sm:text-sm outline-none focus:border-[#4B0808]"
-              />
-            </div>
-
-            <div>
-              <label className="flex items-center space-x-1 text-xs font-semibold text-[#4B0808] uppercase tracking-wider mb-1">
-                <Clock className="w-3.5 h-3.5" />
-                <span>Preferred Time</span>
-              </label>
-              <input
-                type="text"
-                placeholder="e.g. Morning / 4 PM"
-                value={formData.preferredTime}
-                onChange={(e) => setFormData({ ...formData, preferredTime: e.target.value })}
                 className="w-full px-3 py-2 rounded-xl border border-[#D9A441]/50 bg-white text-xs sm:text-sm outline-none focus:border-[#4B0808]"
               />
             </div>

@@ -156,7 +156,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
               </div>
               <div className="flex items-start space-x-2">
                 <span className="w-3.5 text-center text-xs">🚚</span>
-                <span className="text-[11px] leading-tight"><strong>Delivery:</strong> All over Tamil Nadu</span>
+                <span className="text-[11px] leading-tight"><strong>Delivery:</strong> Koustubham, Thiruvidaimaruthur Only</span>
               </div>
             </div>
           </div>

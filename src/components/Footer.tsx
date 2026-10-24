@@ -73,7 +73,7 @@ export const Footer: React.FC<FooterProps> = ({
               </div>
               <div className="flex items-start justify-center md:justify-start space-x-2 text-[#FFF7E8]">
                 <span className="w-4 text-center">🚚</span>
-                <span><strong className="text-[#F2C45E]">Delivery:</strong> All over Tamil Nadu</span>
+                <span><strong className="text-[#F2C45E]">Delivery:</strong> Koustubham, Thiruvidaimaruthur Only</span>
               </div>
             </div>
 

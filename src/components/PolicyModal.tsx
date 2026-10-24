@@ -66,7 +66,7 @@ export const PolicyModal: React.FC<PolicyModalProps> = ({ policyType, onClose })
           {policyType === 'delivery' && (
             <>
               <p>
-                <strong>1. Service Area:</strong> Delivery is available all over Tamil Nadu. Shop pickup is available directly at our cloud kitchen in Kumbakonam.
+                <strong>1. Service Area:</strong> Delivery is available only at Koustubham, Thiruvidaimaruthur. Shop pickup is available directly at our cloud kitchen in Kumbakonam.
               </p>
               <p>
                 <strong>2. Fresh Dispatch:</strong> All sweets are packed in moisture-protected food-grade liners inside our signature maroon-and-gold boxes to maintain peak freshness.

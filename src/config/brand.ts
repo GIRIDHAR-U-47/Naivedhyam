@@ -22,7 +22,7 @@ export const brandConfig: BrandConfig = {
   
   announcementText: 'Discover Traditional Sweets & Karam — Made for Every Celebration',
   businessHours: '9:00 AM – 9:00 PM IST (Daily)',
-  serviceArea: 'Shop at: Kumbakonam (Cloud Kitchen) • Delivery: All over Tamil Nadu',
+  serviceArea: 'Shop at: Kumbakonam (Cloud Kitchen) • Delivery: Koustubham, Thiruvidaimaruthur Only',
   instagramUrl: 'https://instagram.com/naivedhyam.sweets',
   
   deliveryFeeText: 'Calculated upon order verification (or free store pickup)',

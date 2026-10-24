@@ -191,7 +191,7 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 </div>
                 <div className="flex justify-between text-[#54221A]/70 text-[11px]">
                   <span>Delivery Charge</span>
-                  <span className="text-[#4B0808] font-medium">To be confirmed (Delivery: All over Tamil Nadu)</span>
+                  <span className="text-[#4B0808] font-medium">To be confirmed (Delivery: Koustubham, Thiruvidaimaruthur Only)</span>
                 </div>
                 <div className="flex justify-between pt-1.5 border-t border-[#D9A441]/30 text-sm font-bold text-[#350505]">
                   <span>Estimated Total</span>
