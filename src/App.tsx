@@ -182,11 +182,7 @@ export const AppContent: React.FC = () => {
         </section>
       </main>
 
-      {/* Bottom Navigation Bar (Mobile) */}
-      <BottomBar
-        currentCategory={selectedCategory}
-        onSelectTab={handleSelectCategory}
-      />
+
 
       {/* Cart Drawer */}
       <CartDrawer
