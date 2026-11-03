@@ -259,7 +259,7 @@ export const products: Product[] = [
     fullDescription: 'Authentic South Indian coconut squares prepared with freshly grated white coconut, pure ghee, and crystal sugar syrup. Moist, tender, and heavenly.',
     image: '/assets/7-cup-cake-hero.png',
     media: [
-      { type: 'image', url: '/assets/7-cup-cake-hero.png' },
+      { type: 'image', url: '' },
     ],
     defaultPackIndex: 2,
     packSizes: [
@@ -282,7 +282,7 @@ export const products: Product[] = [
     fullDescription: 'Auspicious delicacy made with roasted aval (flattened rice), pure country ghee, cardamom, and roasted nuts. Light on the stomach and rich in authentic taste.',
     image: '/assets/laddu.jpg',
     media: [
-      { type: 'image', url: '/assets/laddu.jpg' },
+      { type: 'image', url: '' },
     ],
     defaultPackIndex: 2,
     packSizes: [
@@ -305,7 +305,7 @@ export const products: Product[] = [
     fullDescription: 'Irresistibly crunchy South Indian ribbon pakoda / seeval crafted from rice and gram flour seasoned with mild chili, asafoetida, and fresh curry leaves.',
     image: '/assets/mixture.jpg',
     media: [
-      { type: 'image', url: '/assets/mixture.jpg' },
+      { type: 'image', url: '' },
     ],
     defaultPackIndex: 2,
     packSizes: [
@@ -328,7 +328,7 @@ export const products: Product[] = [
     fullDescription: 'A classic Madurai and Kovilpatti specialty. Thick, porous gram flour sticks generously seasoned with freshly crushed peppercorns and aromatic spices.',
     image: '/assets/mixture.jpg',
     media: [
-      { type: 'image', url: '/assets/mixture.jpg' },
+      { type: 'image', url: '' },
     ],
     defaultPackIndex: 2,
     packSizes: [

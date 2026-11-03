@@ -1,6 +1,7 @@
 import React from 'react';
 import { Menu, Search, User, ShoppingBag } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { brandConfig } from '../config/brand';
 
 interface HeaderProps {
   onOpenMenu: () => void;
@@ -11,10 +12,12 @@ interface HeaderProps {
 export const Header: React.FC<HeaderProps> = ({ onOpenMenu, onOpenSearch, onOpenProfile }) => {
   const { totalItems, setIsCartOpen } = useCart();
 
-  const announcementMessage =
-    "Fresh Batch, Limited Quantities! Place Your Order Today Before We Sell Out! ✨";
-  const secondaryAnnouncement =
-    "Handcrafted with Pure Desi Ghee • Delivered Fresh Daily";
+  const announcementMessage = brandConfig.ordersClosedTemporarily
+    ? "Orders Are Closed Temporarily • Browse Our Traditional Sweets & Karam ✨"
+    : "Fresh Batch, Limited Quantities! Place Your Order Today Before We Sell Out! ✨";
+  const secondaryAnnouncement = brandConfig.ordersClosedTemporarily
+    ? "All Items Available for Viewing • Next Artisanal Batch Coming Soon 🪔"
+    : "Handcrafted with Pure Desi Ghee • Delivered Fresh Daily";
 
   return (
     <header className="sticky top-0 z-40 w-full transition-all">

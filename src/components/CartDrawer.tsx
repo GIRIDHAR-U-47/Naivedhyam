@@ -1,7 +1,8 @@
 import React from 'react';
-import { X, Trash2, Plus, Minus, ArrowRight, ShoppingBag } from 'lucide-react';
+import { X, Trash2, Plus, Minus, ArrowRight, ShoppingBag, Ban } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { products } from '../data/products';
+import { brandConfig } from '../config/brand';
 
 interface CartDrawerProps {
   isOpen: boolean;
@@ -184,6 +185,12 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
 
             {/* Cart Footer */}
             <div className="p-4 bg-[#FFF7E8] border-t border-[#D9A441]/40 space-y-3">
+              {brandConfig.ordersClosedTemporarily && (
+                <div className="p-2.5 rounded-xl bg-[#FFF3E0] border border-[#E8851B]/40 text-xs text-[#8C2E0B] font-medium text-center">
+                  Orders are closed temporarily. We are currently not accepting new orders.
+                </div>
+              )}
+
               <div className="space-y-1.5 text-xs text-[#54221A]">
                 <div className="flex justify-between">
                   <span>Cart Subtotal</span>
@@ -199,16 +206,29 @@ export const CartDrawer: React.FC<CartDrawerProps> = ({
                 </div>
               </div>
 
-              <button
-                onClick={onProceedToCheckout}
-                className="w-full bg-gradient-to-r from-[#4B0808] to-[#350505] hover:from-[#641010] hover:to-[#4B0808] text-[#F2C45E] py-3.5 px-4 rounded-xl font-medium text-sm flex items-center justify-center space-x-2 shadow-maroon-sm hover:shadow-maroon-md transition-all border border-[#D9A441]/50 focus:outline-none focus:ring-2 focus:ring-[#D9A441]"
-              >
-                <span>Proceed to WhatsApp Checkout</span>
-                <ArrowRight className="w-4 h-4 text-[#F2C45E]" />
-              </button>
+              {brandConfig.ordersClosedTemporarily ? (
+                <button
+                  type="button"
+                  disabled
+                  className="w-full bg-stone-200 text-stone-600 border border-stone-300 py-3.5 px-4 rounded-xl font-bold text-sm flex items-center justify-center space-x-2 cursor-not-allowed shadow-none"
+                >
+                  <Ban className="w-4 h-4 text-stone-500" />
+                  <span>Orders Closed Temporarily</span>
+                </button>
+              ) : (
+                <button
+                  onClick={onProceedToCheckout}
+                  className="w-full bg-gradient-to-r from-[#4B0808] to-[#350505] hover:from-[#641010] hover:to-[#4B0808] text-[#F2C45E] py-3.5 px-4 rounded-xl font-medium text-sm flex items-center justify-center space-x-2 shadow-maroon-sm hover:shadow-maroon-md transition-all border border-[#D9A441]/50 focus:outline-none focus:ring-2 focus:ring-[#D9A441]"
+                >
+                  <span>Proceed to WhatsApp Checkout</span>
+                  <ArrowRight className="w-4 h-4 text-[#F2C45E]" />
+                </button>
+              )}
 
               <p className="text-[10px] text-[#54221A]/70 text-center leading-tight">
-                No payment charged now. Order details will be sent directly to Naivedhyam on WhatsApp.
+                {brandConfig.ordersClosedTemporarily
+                  ? 'Orders are temporarily paused. You can contact us on WhatsApp for future bookings.'
+                  : 'No payment charged now. Order details will be sent directly to Naivedhyam on WhatsApp.'}
               </p>
             </div>
           </>

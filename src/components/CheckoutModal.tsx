@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { X, MessageCircle, Truck, Store, Calendar, Clock, AlertCircle } from 'lucide-react';
+import { X, MessageCircle, Calendar, AlertCircle } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { CheckoutFormData } from '../types';
 import { brandConfig } from '../config/brand';
@@ -65,6 +65,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (brandConfig.ordersClosedTemporarily) return;
     if (!validate()) return;
     if (cart.length === 0) return;
 
@@ -283,18 +284,37 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             </div>
           </div>
 
+          {/* Orders Closed Warning */}
+          {brandConfig.ordersClosedTemporarily && (
+            <div className="p-3 rounded-xl bg-[#FFF3E0] border border-[#E8851B]/40 text-xs text-[#8C2E0B] font-medium text-center">
+              Orders are currently closed temporarily. New orders cannot be accepted at this time.
+            </div>
+          )}
+
           {/* Submit CTA */}
           <div className="pt-2">
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full bg-[#25D366] hover:bg-[#20BD5A] text-white py-3.5 px-4 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center space-x-2 shadow-lg transition-all focus:outline-none focus:ring-2 focus:ring-[#25D366]"
-            >
-              <MessageCircle className="w-5 h-5 fill-white" />
-              <span>Send Order on WhatsApp</span>
-            </button>
+            {brandConfig.ordersClosedTemporarily ? (
+              <button
+                type="button"
+                disabled
+                className="w-full bg-stone-200 text-stone-600 py-3.5 px-4 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center space-x-2 border border-stone-300 cursor-not-allowed shadow-none"
+              >
+                <span>Orders Closed Temporarily</span>
+              </button>
+            ) : (
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="w-full bg-[#25D366] hover:bg-[#20BD5A] text-white py-3.5 px-4 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center space-x-2 shadow-lg transition-all focus:outline-none focus:ring-2 focus:ring-[#25D366]"
+              >
+                <MessageCircle className="w-5 h-5 fill-white" />
+                <span>Send Order on WhatsApp</span>
+              </button>
+            )}
             <p className="text-[11px] text-[#54221A]/70 text-center mt-2 leading-tight">
-              Tapping will open WhatsApp with your pre-formatted order summary. You can review and press send.
+              {brandConfig.ordersClosedTemporarily
+                ? 'Please check back soon or inquire directly with Naivedhyam on WhatsApp.'
+                : 'Tapping will open WhatsApp with your pre-formatted order summary. You can review and press send.'}
             </p>
           </div>
 

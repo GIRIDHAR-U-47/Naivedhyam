@@ -73,4 +73,6 @@ export interface BrandConfig {
   deliveryFeeText: string;
   orderNotice: string;
   disclaimer: string;
+  ordersClosedTemporarily?: boolean;
+  ordersClosedMessage?: string;
 }

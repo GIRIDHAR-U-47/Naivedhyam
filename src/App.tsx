@@ -48,7 +48,7 @@ export const AppContent: React.FC = () => {
       : products.filter(
         (p) =>
           p.category === selectedCategory ||
-          (selectedCategory === 'deals' && !p.isOutOfStock && (p.isFeatured || p.badge?.includes('Best Seller') || p.badge?.includes('Hit'))) ||
+          (selectedCategory === 'deals' && (p.isFeatured || p.badge?.includes('Best Seller') || p.badge?.includes('Hit') || p.badge?.includes('Festive') || p.badge?.includes('Royal'))) ||
           (selectedCategory === 'sweets' && p.category === 'sweets') ||
           ((selectedCategory === 'karam' || selectedCategory === 'snacks') && p.category === 'karam')
       );
@@ -150,6 +150,19 @@ export const AppContent: React.FC = () => {
             )}
           </div>
 
+          {/* Orders Closed Temporarily Store Banner */}
+          {brandConfig.ordersClosedTemporarily && (
+            <div className="my-4 p-3.5 sm:p-4 rounded-2xl bg-[#FFF3E0] border border-[#E8851B]/40 max-w-2xl mx-auto text-center shadow-xs">
+              <div className="inline-flex items-center space-x-2 text-[#8C2E0B] font-bold text-xs sm:text-sm">
+                <span className="w-2 h-2 rounded-full bg-[#E8851B] animate-pulse"></span>
+                <span>Orders Are Closed Temporarily</span>
+              </div>
+              <p className="text-xs sm:text-sm text-[#54221A]/85 mt-1 leading-relaxed">
+                All products are currently on view mode while our kitchen prepares the next fresh batch. You can view all photos, ingredients, pack sizes, and prices!
+              </p>
+            </div>
+          )}
+
           {/* 8: 2-Column Mobile Product Grid with Badges */}
           <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5 mt-4">
             {filteredProducts.map((product) => (
@@ -233,6 +246,12 @@ export const AppContent: React.FC = () => {
       <Footer
         onOpenPolicy={(type) => setActivePolicy(type)}
         onOpenStory={() => setIsStoryOpen(true)}
+      />
+
+      {/* Mobile Sticky Bottom Bar */}
+      <BottomBar
+        onSelectTab={handleSelectCategory}
+        currentCategory={selectedCategory}
       />
 
     </div>
