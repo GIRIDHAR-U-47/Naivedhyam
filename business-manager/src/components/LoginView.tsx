@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Lock, User, Eye, EyeOff, ShieldCheck, AlertCircle, ArrowRight, Sparkles } from 'lucide-react';
+import { Lock, User, Eye, EyeOff, ShieldCheck, AlertCircle, ArrowRight } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export const LoginView: React.FC = () => {
@@ -24,12 +24,6 @@ export const LoginView: React.FC = () => {
         setIsLoading(false);
       }
     }, 250);
-  };
-
-  const fillDemoCredentials = (id: string = 'manager', pass: string = 'naivedhyam@2026') => {
-    setManagerId(id);
-    setPassword(pass);
-    setError(null);
   };
 
   return (
@@ -168,31 +162,6 @@ export const LoginView: React.FC = () => {
               <ArrowRight className="w-4 h-4 text-[#F2C45E]" />
             </button>
           </form>
-
-          {/* Quick Demo Credentials Helper */}
-          <div className="pt-3 border-t border-[#D9A441]/30 bg-[#FFF7E8] p-3 rounded-xl space-y-2">
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-bold text-[#4B0808] flex items-center space-x-1">
-                <Sparkles className="w-3.5 h-3.5 text-[#D9A441]" />
-                <span>Demo Manager Login:</span>
-              </span>
-              <button
-                type="button"
-                onClick={() => fillDemoCredentials('manager', 'naivedhyam@2026')}
-                className="text-[11px] font-bold text-[#4B0808] hover:underline cursor-pointer bg-[#D9A441]/30 px-2 py-0.5 rounded"
-              >
-                Auto-fill
-              </button>
-            </div>
-            <div className="text-[11px] text-[#54221A]/80 font-mono space-y-0.5">
-              <div>
-                ID: <span className="font-bold text-[#350505]">manager</span> (or <span className="font-bold text-[#350505]">admin</span>)
-              </div>
-              <div>
-                Pass: <span className="font-bold text-[#350505]">naivedhyam@2026</span> (or <span className="font-bold text-[#350505]">admin</span>)
-              </div>
-            </div>
-          </div>
 
         </div>
 
