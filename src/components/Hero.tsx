@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, Tag, Sparkles } from 'lucide-react';
-import { brandConfig } from '../config/brand';
 
 interface HeroProps {
   onShopClick: () => void;
@@ -197,21 +196,16 @@ export const Hero: React.FC<HeroProps> = ({ onShopClick }) => {
               </div>
             </div>
 
-            {/* Shop / View CTA Button */}
-            <div className="pt-1 flex items-center space-x-2">
+            {/* Shop Now CTA Button */}
+            <div className="pt-1">
               <button
                 type="button"
                 onClick={onShopClick}
                 className="inline-flex items-center space-x-1.5 bg-[#F2C45E] hover:bg-[#E4B655] text-[#350505] px-3.5 py-1.5 sm:px-5 sm:py-2 rounded-xl font-bold text-xs sm:text-sm shadow-md transition-all active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#F2C45E]"
               >
-                <span>{brandConfig.ordersClosedTemporarily ? 'Browse Menu' : 'Order Now'}</span>
+                <span>Explore Menu</span>
                 <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
               </button>
-              {brandConfig.ordersClosedTemporarily && (
-                <span className="text-[10px] sm:text-xs text-[#F2C45E]/90 bg-[#1C0202]/80 px-2 py-1 rounded-lg border border-[#D9A441]/40 font-medium">
-                  Orders closed temporarily
-                </span>
-              )}
             </div>
 
           </div>

@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Search, X, ShoppingBag } from 'lucide-react';
 import { products } from '../data/products';
 import { Product } from '../types';
-import { brandConfig } from '../config/brand';
 
 interface SearchDrawerProps {
   isOpen: boolean;
@@ -97,64 +96,56 @@ export const SearchDrawer: React.FC<SearchDrawerProps> = ({
             </div>
 
             <div className="divide-y divide-[#D9A441]/20 border border-[#D9A441]/30 rounded-xl overflow-hidden bg-white">
-              {filtered.map((item) => {
-                const isItemOutOfStock = Boolean(
-                  brandConfig.ordersClosedTemporarily ||
-                  item.isOutOfStock ||
-                  item.availability === 'Out of Stock'
-                );
-
-                return (
-                  <div
-                    key={item.id}
-                    onClick={() => {
-                      onSelectProduct(item);
-                      onClose();
-                    }}
-                    className="p-3 flex items-center space-x-3.5 hover:bg-[#FFF7E8] cursor-pointer transition-colors"
-                  >
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      className="w-14 h-14 rounded-lg object-cover border border-[#D9A441]/30 shrink-0"
-                    />
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center justify-between">
-                        <h4 className="font-serif font-bold text-sm text-[#350505] truncate">
-                          {item.name}
-                        </h4>
-                        <div className="flex items-center space-x-1.5 shrink-0 ml-2 font-sans">
-                          {item.packSizes[0].originalPrice && (
-                            <span className="text-gray-400 line-through text-xs font-normal">
-                              Rs. {item.packSizes[0].originalPrice}
-                            </span>
-                          )}
-                          <span className="font-bold text-sm text-[#4B0808]">
-                            Rs. {item.packSizes[0].price}
+              {filtered.map((item) => (
+                <div
+                  key={item.id}
+                  onClick={() => {
+                    onSelectProduct(item);
+                    onClose();
+                  }}
+                  className="p-3 flex items-center space-x-3.5 hover:bg-[#FFF7E8] cursor-pointer transition-colors"
+                >
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    className="w-14 h-14 rounded-lg object-cover border border-[#D9A441]/30 shrink-0"
+                  />
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center justify-between">
+                      <h4 className="font-serif font-bold text-sm text-[#350505] truncate">
+                        {item.name}
+                      </h4>
+                      <div className="flex items-center space-x-1.5 shrink-0 ml-2 font-sans">
+                        {item.packSizes[0].originalPrice && (
+                          <span className="text-gray-400 line-through text-xs font-normal">
+                            Rs. {item.packSizes[0].originalPrice}
                           </span>
-                        </div>
+                        )}
+                        <span className="font-bold text-sm text-[#4B0808]">
+                          Rs. {item.packSizes[0].price}
+                        </span>
                       </div>
-                      <p className="text-xs text-[#54221A]/70 line-clamp-1">
-                        {item.shortDescription}
-                      </p>
-                      <span
-                        className={`inline-block mt-0.5 text-[10px] font-medium ${
-                          isItemOutOfStock ? 'text-[#8C2E0B] font-bold' : 'text-[#25D366]'
-                        }`}
-                      >
-                        ● {isItemOutOfStock ? 'Out of Stock (Orders Closed)' : item.availability}
-                      </span>
                     </div>
-                    {isItemOutOfStock ? (
-                      <span className="text-[10px] font-bold text-[#8C2E0B] bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full shrink-0">
-                        Out of Stock
-                      </span>
-                    ) : (
-                      <ShoppingBag className="w-4 h-4 text-[#4B0808]/60 shrink-0" />
-                    )}
+                    <p className="text-xs text-[#54221A]/70 line-clamp-1">
+                      {item.shortDescription}
+                    </p>
+                    <span
+                      className={`inline-block mt-0.5 text-[10px] font-medium ${
+                        item.isOutOfStock ? 'text-red-600 font-bold' : 'text-[#25D366]'
+                      }`}
+                    >
+                      ● {item.isOutOfStock ? 'Out of Stock' : item.availability}
+                    </span>
                   </div>
-                );
-              })}
+                  {item.isOutOfStock ? (
+                    <span className="text-[10px] font-bold text-red-700 bg-red-50 border border-red-200 px-1.5 py-0.5 rounded shrink-0">
+                      Sold Out
+                    </span>
+                  ) : (
+                    <ShoppingBag className="w-4 h-4 text-[#4B0808]/60 shrink-0" />
+                  )}
+                </div>
+              ))}
             </div>
           </div>
         )}

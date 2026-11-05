@@ -1,7 +1,6 @@
 import React from 'react';
 import { Menu, Search, User, ShoppingBag } from 'lucide-react';
 import { useCart } from '../context/CartContext';
-import { brandConfig } from '../config/brand';
 
 interface HeaderProps {
   onOpenMenu: () => void;
@@ -9,15 +8,17 @@ interface HeaderProps {
   onOpenProfile?: () => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({ onOpenMenu, onOpenSearch, onOpenProfile }) => {
+export const Header: React.FC<HeaderProps> = ({
+  onOpenMenu,
+  onOpenSearch,
+  onOpenProfile,
+}) => {
   const { totalItems, setIsCartOpen } = useCart();
 
-  const announcementMessage = brandConfig.ordersClosedTemporarily
-    ? "Orders Are Closed Temporarily • Browse Our Traditional Sweets & Karam ✨"
-    : "Fresh Batch, Limited Quantities! Place Your Order Today Before We Sell Out! ✨";
-  const secondaryAnnouncement = brandConfig.ordersClosedTemporarily
-    ? "All Items Available for Viewing • Next Artisanal Batch Coming Soon 🪔"
-    : "Handcrafted with Pure Desi Ghee • Delivered Fresh Daily";
+  const announcementMessage =
+    "Notice: We are temporarily not taking orders online • For inquiries: +91 97895 27037 ✨";
+  const secondaryAnnouncement =
+    "Handcrafted with Pure Desi Ghee • Online Orders Temporarily Paused";
 
   return (
     <header className="sticky top-0 z-40 w-full transition-all">
@@ -72,7 +73,8 @@ export const Header: React.FC<HeaderProps> = ({ onOpenMenu, onOpenSearch, onOpen
           </div>
 
           {/* Right: Search, Profile/Account, Shopping Cart */}
-          <div className="flex items-center space-x-1 sm:space-x-2">
+          <div className="flex items-center space-x-1.5 sm:space-x-2">
+            
             {/* Search Icon */}
             <button
               onClick={onOpenSearch}

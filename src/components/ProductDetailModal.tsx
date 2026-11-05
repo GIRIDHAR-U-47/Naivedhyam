@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { X, Plus, Minus, ShoppingBag, Check, Play, ChevronLeft, ChevronRight, Ban, AlertCircle, MessageCircle } from 'lucide-react';
+import { X, Plus, Minus, ShoppingBag, Check, Play, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Product } from '../types';
 import { useCart } from '../context/CartContext';
-import { brandConfig } from '../config/brand';
 
 interface ProductDetailModalProps {
   product: Product | null;
@@ -31,7 +30,6 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
 
   const selectedPack = product.packSizes[selectedPackIndex] || product.packSizes[0];
   const isOutOfStock = Boolean(
-    brandConfig.ordersClosedTemporarily ||
     product.isOutOfStock ||
     product.availability === 'Out of Stock' ||
     !selectedPack.inStock
@@ -101,12 +99,6 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
                 {product.badge}
               </span>
             )}
-            {isOutOfStock && (
-              <span className="absolute top-3 right-12 z-10 bg-[#4B0808]/90 text-[#F2C45E] text-xs font-bold px-3 py-1 rounded-full border border-[#D9A441]/50 shadow-md backdrop-blur-xs flex items-center space-x-1">
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
-                <span>Out of Stock</span>
-              </span>
-            )}
 
             {/* Next and Previous Arrow Buttons on the photo */}
             {mediaList.length > 1 && (
@@ -173,8 +165,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
               <span className="uppercase tracking-wider font-medium text-[#4B0808]">
                 {product.categoryLabel}
               </span>
-              <span className={isOutOfStock ? 'text-[#8C2E0B] font-bold' : 'text-[#25D366] font-medium'}>
-                ● {isOutOfStock ? 'Out of Stock (Orders Closed)' : product.availability}
+              <span className={isOutOfStock ? 'text-red-600 font-bold' : 'text-[#25D366] font-medium'}>
+                ● {isOutOfStock ? 'Out of Stock' : product.availability}
               </span>
             </div>
 
@@ -187,22 +179,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
             </p>
           </div>
 
-          {/* Out of Stock Alert Banner */}
-          {isOutOfStock && (
-            <div className="p-3 sm:p-3.5 rounded-xl bg-[#FFF3E0] border border-[#E8851B]/40 flex items-start space-x-2.5 shadow-xs">
-              <AlertCircle className="w-4 h-4 text-[#E8851B] shrink-0 mt-0.5" />
-              <div className="text-xs text-[#54221A] space-y-0.5">
-                <span className="font-bold text-[#8C2E0B] text-xs sm:text-sm block">
-                  Out of Stock — Orders Are Closed Temporarily
-                </span>
-                <span className="text-[#54221A]/85 leading-relaxed block">
-                  We are not taking new orders at this time. You are welcome to browse our traditional menu, pack sizes, and pricing!
-                </span>
-              </div>
-            </div>
-          )}
-
-          {/* Pack Size Selector - Viewable for all customers */}
+          {/* Pack Size Selector */}
           <div>
             <label className="block text-xs font-semibold uppercase tracking-wider text-[#4B0808] mb-2">
               Select Pack Size:
@@ -214,9 +191,12 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
                   <button
                     key={idx}
                     type="button"
+                    disabled={isOutOfStock}
                     onClick={() => setSelectedPackIndex(idx)}
                     className={`flex items-center justify-between p-3 rounded-xl border text-left transition-all ${
-                      isSelected
+                      isOutOfStock
+                        ? 'border-gray-200 bg-gray-50 opacity-60 cursor-not-allowed'
+                        : isSelected
                         ? 'border-[#4B0808] bg-[#FFF7E8] ring-1 ring-[#4B0808] shadow-xs'
                         : 'border-[#D9A441]/40 bg-[#FFFDF9] hover:border-[#D9A441]'
                     }`}
@@ -253,31 +233,27 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
           {/* Quantity Selector */}
           <div className="flex items-center justify-between py-2 border-t border-b border-[#D9A441]/20">
             <span className="text-xs sm:text-sm font-medium text-[#54221A]">Quantity:</span>
-            {isOutOfStock ? (
-              <span className="text-xs font-semibold text-[#8C2E0B] bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200">
-                Ordering paused
+            <div className={`flex items-center space-x-3 bg-[#FFF7E8] border border-[#D9A441]/40 rounded-xl p-1 ${isOutOfStock ? 'opacity-50 pointer-events-none' : ''}`}>
+              <button
+                onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                disabled={isOutOfStock}
+                aria-label="Decrease quantity"
+                className="w-8 h-8 rounded-lg bg-[#FFFCF4] flex items-center justify-center text-[#4B0808] hover:bg-[#FFFDF9] active:scale-95 transition-all shadow-xs"
+              >
+                <Minus className="w-3.5 h-3.5" />
+              </button>
+              <span className="w-6 text-center font-sans font-extrabold text-sm text-[#350505]">
+                {quantity}
               </span>
-            ) : (
-              <div className="flex items-center space-x-3 bg-[#FFF7E8] border border-[#D9A441]/40 rounded-xl p-1">
-                <button
-                  onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                  aria-label="Decrease quantity"
-                  className="w-8 h-8 rounded-lg bg-[#FFFCF4] flex items-center justify-center text-[#4B0808] hover:bg-[#FFFDF9] active:scale-95 transition-all shadow-xs"
-                >
-                  <Minus className="w-3.5 h-3.5" />
-                </button>
-                <span className="w-6 text-center font-sans font-extrabold text-sm text-[#350505]">
-                  {quantity}
-                </span>
-                <button
-                  onClick={() => setQuantity((q) => q + 1)}
-                  aria-label="Increase quantity"
-                  className="w-8 h-8 rounded-lg bg-[#FFFCF4] flex items-center justify-center text-[#4B0808] hover:bg-[#FFFDF9] active:scale-95 transition-all shadow-xs"
-                >
-                  <Plus className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            )}
+              <button
+                onClick={() => setQuantity((q) => q + 1)}
+                disabled={isOutOfStock}
+                aria-label="Increase quantity"
+                className="w-8 h-8 rounded-lg bg-[#FFFCF4] flex items-center justify-center text-[#4B0808] hover:bg-[#FFFDF9] active:scale-95 transition-all shadow-xs"
+              >
+                <Plus className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
 
           {product.isDemoData && (
@@ -291,32 +267,13 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
         {/* Bottom CTA Bar */}
         <div className="p-4 bg-[#FFF7E8] border-t border-[#D9A441]/30">
           {isOutOfStock ? (
-            <div className="space-y-2">
-              <button
-                type="button"
-                disabled
-                className="w-full py-2.5 px-4 rounded-xl font-bold text-sm bg-stone-200 text-stone-600 border border-stone-300 cursor-not-allowed flex flex-col items-center justify-center shadow-none"
-              >
-                <div className="flex items-center space-x-1.5 font-bold">
-                  <Ban className="w-4 h-4 text-[#8C2E0B]" />
-                  <span className="text-[#8C2E0B]">Out of Stock</span>
-                </div>
-                <span className="text-[11px] text-stone-600 font-medium leading-tight">
-                  Orders are closed temporarily
-                </span>
-              </button>
-              <a
-                href={`https://wa.me/${brandConfig.whatsappNumber}?text=${encodeURIComponent(
-                  `Namaskaram! I was viewing ${product.name} on Naivedhyam. When will orders reopen for this item?`
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center space-x-2 bg-[#25D366] hover:bg-[#20ba5a] text-white transition-all shadow-xs"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>Inquire on WhatsApp for Next Batch</span>
-              </a>
-            </div>
+            <button
+              type="button"
+              disabled
+              className="w-full py-3.5 px-4 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center space-x-2 bg-gray-200 text-gray-500 border border-gray-300 cursor-not-allowed shadow-none"
+            >
+              <span>Currently Out of Stock</span>
+            </button>
           ) : (
             <button
               onClick={handleAddToCart}

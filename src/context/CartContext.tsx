@@ -1,6 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { CartItem, Product } from '../types';
-import { brandConfig } from '../config/brand';
 
 interface CartContextType {
   cart: CartItem[];
@@ -43,7 +42,7 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [cart]);
 
   const addToCart = (product: Product, packSize: string, price: number, quantity = 1) => {
-    if (brandConfig.ordersClosedTemporarily || product.isOutOfStock || product.availability === 'Out of Stock') {
+    if (product.isOutOfStock || product.availability === 'Out of Stock') {
       return;
     }
 

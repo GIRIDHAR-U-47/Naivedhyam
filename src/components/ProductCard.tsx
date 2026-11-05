@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
-import { Check, Ban, ChevronLeft, ChevronRight, Eye } from 'lucide-react';
+import { Check, Ban, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Product } from '../types';
 import { useCart } from '../context/CartContext';
-import { brandConfig } from '../config/brand';
 
 interface ProductCardProps {
   product: Product;
@@ -20,7 +19,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetail 
 
   const activePack = product.packSizes[selectedPackIndex] || product.packSizes[0];
   const isOutOfStock = Boolean(
-    brandConfig.ordersClosedTemporarily ||
     product.isOutOfStock ||
     product.availability === 'Out of Stock' ||
     !activePack.inStock
@@ -47,11 +45,29 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetail 
 
   return (
     <div
-      onClick={() => onOpenDetail(product)}
-      className="group rounded-2xl p-2.5 sm:p-3.5 flex flex-col justify-between transition-all duration-200 relative overflow-hidden cursor-pointer bg-[#FFFCF4] border border-[#D9A441]/35 hover:border-[#D9A441] hover:shadow-gold-sm"
+      onClick={() => {
+        if (!isOutOfStock) {
+          onOpenDetail(product);
+        }
+      }}
+      className={`group rounded-2xl p-2.5 sm:p-3.5 flex flex-col justify-between transition-all duration-200 relative overflow-hidden ${
+        isOutOfStock
+          ? 'bg-[#F6F3EC] border-gray-300 cursor-not-allowed select-none'
+          : 'cursor-pointer bg-[#FFFCF4] border border-[#D9A441]/35 hover:border-[#D9A441] hover:shadow-gold-sm'
+      }`}
     >
-      {/* Main card body - Clean, vibrant, and fully viewable */}
-      <div>
+      {/* Prominent Out of Stock Overlay Badge for blurred cards */}
+      {isOutOfStock && (
+        <div className="absolute inset-0 z-30 flex flex-col items-center justify-center p-3 pointer-events-none">
+          <div className="bg-[#6A0E0E]/95 text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full shadow-xl border border-red-200/40 backdrop-blur-xs flex items-center space-x-1.5">
+            <Ban className="w-3.5 h-3.5" />
+            <span>Out of Stock</span>
+          </div>
+        </div>
+      )}
+
+      {/* Main card body - Blurred when Out of Stock */}
+      <div className={isOutOfStock ? 'filter blur-[2px] opacity-60 grayscale-[35%] pointer-events-none' : ''}>
         {/* Product Media (Image or Video preview) */}
         <div className="relative w-full aspect-square rounded-xl overflow-hidden bg-[#FFF7E8] border border-[#D9A441]/20 mb-2.5">
           {currentMedia.type === 'video' ? (
@@ -67,28 +83,28 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetail 
             <img
               src={currentMedia.url}
               alt={product.name}
-              className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-104"
+              className={`w-full h-full object-cover transition-transform duration-300 ${
+                !isOutOfStock ? 'group-hover:scale-104' : ''
+              }`}
               loading="lazy"
             />
           )}
 
-          {/* Badge: Best Seller / Royal / etc */}
+          {/* Badge */}
           {product.badge && (
-            <span className="absolute top-2 left-2 z-10 text-[10px] sm:text-xs font-semibold px-2 py-0.5 rounded-md border shadow-xs bg-[#4B0808]/90 backdrop-blur-xs text-[#F2C45E] border-[#D9A441]/30">
+            <span
+              className={`absolute top-2 left-2 z-10 text-[10px] sm:text-xs font-semibold px-2 py-0.5 rounded-md border shadow-xs ${
+                isOutOfStock
+                  ? 'bg-red-800 text-white border-red-400/40'
+                  : 'bg-[#4B0808]/90 backdrop-blur-xs text-[#F2C45E] border-[#D9A441]/30'
+              }`}
+            >
               {product.badge}
             </span>
           )}
 
-          {/* Out of Stock status pill in top right corner */}
-          {isOutOfStock && (
-            <span className="absolute top-2 right-2 z-10 text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#4B0808]/95 text-[#F2C45E] border border-[#D9A441]/60 shadow-md backdrop-blur-xs flex items-center space-x-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
-              <span>Out of Stock</span>
-            </span>
-          )}
-
           {/* Next & Previous Arrow controls on the card if multiple media items */}
-          {mediaList.length > 1 && (
+          {mediaList.length > 1 && !isOutOfStock && (
             <>
               <button
                 type="button"
@@ -116,7 +132,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetail 
           )}
 
           {/* Carousel dots if multiple media items */}
-          {mediaList.length > 1 && (
+          {mediaList.length > 1 && !isOutOfStock && (
             <div className="absolute bottom-2 left-1/2 -translate-x-1/2 z-10 flex items-center space-x-1 bg-black/40 backdrop-blur-xs px-2 py-0.5 rounded-full">
               {mediaList.map((_, idx) => (
                 <button
@@ -139,7 +155,13 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetail 
         </div>
 
         {/* Product Name */}
-        <h3 className="font-bold text-sm sm:text-base leading-snug line-clamp-1 mb-1 text-[#350505] group-hover:text-[#4B0808] transition-colors">
+        <h3
+          className={`font-bold text-sm sm:text-base leading-snug line-clamp-1 mb-1 ${
+            isOutOfStock
+              ? 'text-gray-600'
+              : 'text-[#350505] group-hover:text-[#4B0808] transition-colors'
+          }`}
+        >
           {product.name}
         </h3>
 
@@ -148,7 +170,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetail 
           {product.shortDescription}
         </p>
 
-        {/* 3 Pack Size Options: 250g, 500g, 1kg - Clickable so users can view prices */}
+        {/* 3 Pack Size Options: 250g, 500g, 1kg */}
         <div className="grid grid-cols-3 gap-1 sm:gap-1.5 my-2">
           {product.packSizes.map((pack, idx) => {
             const isSelected = selectedPackIndex === idx;
@@ -156,12 +178,15 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetail 
               <button
                 key={idx}
                 type="button"
+                disabled={isOutOfStock}
                 onClick={(e) => {
                   e.stopPropagation();
                   setSelectedPackIndex(idx);
                 }}
                 className={`py-1 px-1 rounded-lg text-center text-[11px] sm:text-xs font-bold transition-all border ${
-                  isSelected
+                  isOutOfStock
+                    ? 'bg-gray-100 text-gray-400 border-gray-300'
+                    : isSelected
                     ? 'bg-[#4B0808] text-[#F2C45E] border-[#4B0808] shadow-xs scale-[1.02]'
                     : 'bg-[#FFF7E8] text-[#54221A]/80 border-[#D9A441]/35 hover:border-[#D9A441] hover:bg-[#FFF0D4]'
                 }`}
@@ -173,12 +198,16 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetail 
         </div>
       </div>
 
-      {/* Bottom Section: Discount, Price & View/Out of Stock Display */}
+      {/* Bottom Section: Discount, Price & CTA Button */}
       <div className="pt-2 border-t border-[#D9A441]/20 mt-2 flex flex-col space-y-2">
-        <div>
+        <div className={isOutOfStock ? 'filter blur-[1.5px] opacity-60 grayscale-[35%]' : ''}>
           {/* Discount Tag */}
-          <div className="text-[11px] sm:text-xs font-extrabold tracking-wide uppercase text-[#005A43]">
-            {discountPercent}% OFF
+          <div
+            className={`text-[11px] sm:text-xs font-extrabold tracking-wide uppercase ${
+              isOutOfStock ? 'text-gray-500' : 'text-[#005A43]'
+            }`}
+          >
+            {isOutOfStock ? 'UNAVAILABLE' : `${discountPercent}% OFF`}
           </div>
 
           {/* Price Row: Original Price (Strikethrough) & Discounted Selling Price */}
@@ -188,34 +217,27 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onOpenDetail 
                 Rs. {activePack.originalPrice}
               </span>
             )}
-            <span className="font-extrabold text-base sm:text-lg tracking-tight text-[#4B0808]">
+            <span
+              className={`font-extrabold text-base sm:text-lg tracking-tight ${
+                isOutOfStock ? 'text-gray-500' : 'text-[#4B0808]'
+              }`}
+            >
               Rs. {activePack.price}
             </span>
           </div>
         </div>
 
-        {/* Action Button: Out of Stock (with Orders Closed Temporarily note) vs Add to Cart */}
+        {/* CTA Button: Add to Cart (Active) vs Out of Stock (Disabled) */}
         {isOutOfStock ? (
-          <div className="flex flex-col space-y-1">
-            <button
-              type="button"
-              onClick={() => onOpenDetail(product)}
-              aria-label={`View ${product.name} details. Out of stock - Orders are closed temporarily.`}
-              className="w-full py-2 px-3 rounded-full bg-[#FFF3E0] hover:bg-[#FFE8CC] text-[#8C2E0B] border border-[#E8851B]/40 shadow-xs transition-colors flex flex-col items-center justify-center cursor-pointer"
-            >
-              <div className="flex items-center space-x-1.5 font-bold text-xs sm:text-sm">
-                <Ban className="w-3.5 h-3.5 text-[#E8851B]" />
-                <span className="uppercase tracking-wide">Out of Stock</span>
-              </div>
-              <span className="text-[10px] text-[#A73703] font-medium leading-tight">
-                Orders are closed temporarily
-              </span>
-            </button>
-            <div className="flex items-center justify-center space-x-1 text-[10px] text-[#54221A]/60 font-medium">
-              <Eye className="w-3 h-3 text-[#D9A441]" />
-              <span>Tap to view details & photos</span>
-            </div>
-          </div>
+          <button
+            type="button"
+            disabled
+            aria-label={`${product.name} is out of stock`}
+            className="w-full py-2 sm:py-2.5 px-4 rounded-full font-bold text-xs sm:text-sm bg-gray-200 text-gray-500 border border-gray-300 cursor-not-allowed shadow-none flex items-center justify-center space-x-1"
+          >
+            <Ban className="w-3.5 h-3.5" />
+            <span>Out of stock</span>
+          </button>
         ) : (
           <button
             type="button"

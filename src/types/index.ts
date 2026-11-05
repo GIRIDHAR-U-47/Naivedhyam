@@ -59,6 +59,7 @@ export interface CheckoutFormData {
   preferredDate: string;
   preferredTime: string;
   instructions: string;
+  paymentMethod?: 'online' | 'cod';
 }
 
 export interface BrandConfig {
@@ -73,6 +74,4 @@ export interface BrandConfig {
   deliveryFeeText: string;
   orderNotice: string;
   disclaimer: string;
-  ordersClosedTemporarily?: boolean;
-  ordersClosedMessage?: string;
 }

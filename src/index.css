@@ -72,6 +72,16 @@
   animation-play-state: paused;
 }
 
+/* Blinking Text Animation */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.animate-blink {
+  animation: blink 1.2s ease-in-out infinite;
+}
+
 /* Traditional Kolam / Ornamental Pattern Backgrounds */
 .bg-kolam-subtle {
   background-image: radial-gradient(#D9A441 0.75px, transparent 0.75px), radial-gradient(#D9A441 0.75px, #FFF7E8 0.75px);

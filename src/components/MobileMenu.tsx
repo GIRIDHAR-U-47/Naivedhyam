@@ -1,5 +1,13 @@
 import React from 'react';
-import { X, MessageCircle, Phone, MapPin, Clock, ChevronRight, Sparkles } from 'lucide-react';
+import {
+  X,
+  MessageCircle,
+  Phone,
+  MapPin,
+  Clock,
+  ChevronRight,
+  Sparkles
+} from 'lucide-react';
 import { brandConfig } from '../config/brand';
 import { CategoryId } from '../types';
 

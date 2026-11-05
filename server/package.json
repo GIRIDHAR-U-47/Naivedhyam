@@ -1,0 +1,17 @@
+{
+  "name": "naivedhyam-api-server",
+  "version": "1.0.0",
+  "description": "Production Industry-Grade Backend and Database for Naivedhyam Sweets & Savouries",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "migrate": "node migrate.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1"
+  }
+}
+

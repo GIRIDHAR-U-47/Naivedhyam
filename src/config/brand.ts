@@ -20,18 +20,15 @@ export const brandConfig: BrandConfig = {
   whatsappNumber: '919789527037',
   displayPhone: '+91 97895 27037',
   
-  announcementText: 'Orders are closed temporarily • Browse our handcrafted sweets & savouries ✨',
+  announcementText: 'Discover Traditional Sweets & Karam — Made for Every Celebration',
   businessHours: '9:00 AM – 9:00 PM IST (Daily)',
   serviceArea: 'Shop at: Kumbakonam (Cloud Kitchen) • Delivery: Koustubham, Thiruvidaimaruthur Only',
   instagramUrl: 'https://instagram.com/naivedhyam.sweets',
   
   deliveryFeeText: 'Calculated upon order verification (or free store pickup)',
   
-  orderNotice: 'Orders are currently closed temporarily. You can browse our catalogue & ingredients.',
-  disclaimer: 'Naivedhyam prepares sweets and karam in artisanal batches using pure ghee and traditional recipes. Orders are closed temporarily.',
-  
-  ordersClosedTemporarily: true,
-  ordersClosedMessage: 'Orders are closed temporarily',
+  orderNotice: 'Your order is a request and is not confirmed until Naivedhyam verifies availability and contacts you.',
+  disclaimer: 'Naivedhyam prepares sweets and karam in artisanal batches using pure ghee and traditional recipes. No online payments are collected on this website; payment QR code / UPI is provided directly via WhatsApp once availability is verified.',
 };
 
 export const brandPillars = [

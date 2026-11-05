@@ -11,7 +11,6 @@ import { CheckoutModal } from './components/CheckoutModal';
 import { OrderSuccessModal } from './components/OrderSuccessModal';
 import { OurStoryModal } from './components/OurStoryModal';
 import { PolicyModal, PolicyType } from './components/PolicyModal';
-import { BottomBar } from './components/BottomBar';
 import { Footer } from './components/Footer';
 import { products } from './data/products';
 import { CategoryId, Product } from './types';
@@ -39,6 +38,8 @@ export const AppContent: React.FC = () => {
   const [submittedOrder, setSubmittedOrder] = useState<{
     orderRef: string;
     message: string;
+    orderId?: string;
+    paymentId?: string;
   } | null>(null);
 
   // Filtered products list
@@ -48,7 +49,7 @@ export const AppContent: React.FC = () => {
       : products.filter(
         (p) =>
           p.category === selectedCategory ||
-          (selectedCategory === 'deals' && (p.isFeatured || p.badge?.includes('Best Seller') || p.badge?.includes('Hit') || p.badge?.includes('Festive') || p.badge?.includes('Royal'))) ||
+          (selectedCategory === 'deals' && !p.isOutOfStock && (p.isFeatured || p.badge?.includes('Best Seller') || p.badge?.includes('Hit'))) ||
           (selectedCategory === 'sweets' && p.category === 'sweets') ||
           ((selectedCategory === 'karam' || selectedCategory === 'snacks') && p.category === 'karam')
       );
@@ -65,9 +66,14 @@ export const AppContent: React.FC = () => {
     handleShopScroll();
   };
 
-  const handleOrderSubmitted = (orderRef: string, message: string) => {
+  const handleOrderSubmitted = (
+    orderRef: string,
+    message: string,
+    orderId?: string,
+    paymentId?: string
+  ) => {
     setIsCheckoutOpen(false);
-    setSubmittedOrder({ orderRef, message });
+    setSubmittedOrder({ orderRef, message, orderId, paymentId });
   };
 
   return (
@@ -108,6 +114,21 @@ export const AppContent: React.FC = () => {
       />
 
       <main className="flex-1">
+        {/* Temporary Order Pause Notice Banner */}
+        <div className="bg-[#FFF4E5] border-b border-[#D9A441]/40 px-4 py-2 text-center text-xs sm:text-sm text-[#54221A]">
+          <div className="max-w-4xl mx-auto flex items-center justify-center">
+            <span className="animate-blink font-medium">
+              <strong className="font-bold text-[#4B0808]">Notice:</strong> We are temporarily not taking orders online. For inquiries, please call{' '}
+              <a
+                href="tel:+919789527037"
+                className="font-bold text-[#4B0808] underline hover:text-[#641010]"
+              >
+                +91 97895 27037
+              </a>
+            </span>
+          </div>
+        </div>
+
         {/* Main Festive Specials Hero Banner */}
         <Hero onShopClick={handleShopScroll} />
 
@@ -117,7 +138,7 @@ export const AppContent: React.FC = () => {
           onSelectCategory={handleSelectCategory}
         />
 
-        {/* 7: Product Section Header matching reference */}
+        {/* Product Section Header matching reference */}
         <section id="catalog" className="max-w-6xl mx-auto px-4 pt-4 pb-10">
 
           <div className="text-center my-4 space-y-1">
@@ -150,20 +171,7 @@ export const AppContent: React.FC = () => {
             )}
           </div>
 
-          {/* Orders Closed Temporarily Store Banner */}
-          {brandConfig.ordersClosedTemporarily && (
-            <div className="my-4 p-3.5 sm:p-4 rounded-2xl bg-[#FFF3E0] border border-[#E8851B]/40 max-w-2xl mx-auto text-center shadow-xs">
-              <div className="inline-flex items-center space-x-2 text-[#8C2E0B] font-bold text-xs sm:text-sm">
-                <span className="w-2 h-2 rounded-full bg-[#E8851B] animate-pulse"></span>
-                <span>Orders Are Closed Temporarily</span>
-              </div>
-              <p className="text-xs sm:text-sm text-[#54221A]/85 mt-1 leading-relaxed">
-                All products are currently on view mode while our kitchen prepares the next fresh batch. You can view all photos, ingredients, pack sizes, and prices!
-              </p>
-            </div>
-          )}
-
-          {/* 8: 2-Column Mobile Product Grid with Badges */}
+          {/* 2-Column Mobile Product Grid with Badges */}
           <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-5 mt-4">
             {filteredProducts.map((product) => (
               <ProductCard
@@ -195,8 +203,6 @@ export const AppContent: React.FC = () => {
         </section>
       </main>
 
-
-
       {/* Cart Drawer */}
       <CartDrawer
         isOpen={isCartOpen}
@@ -213,7 +219,7 @@ export const AppContent: React.FC = () => {
         onClose={() => setSelectedProduct(null)}
       />
 
-      {/* Checkout Modal */}
+      {/* Checkout Modal with Razorpay Test Mode & WhatsApp */}
       <CheckoutModal
         isOpen={isCheckoutOpen}
         onClose={() => setIsCheckoutOpen(false)}
@@ -226,6 +232,8 @@ export const AppContent: React.FC = () => {
           isOpen={true}
           orderRef={submittedOrder.orderRef}
           orderMessage={submittedOrder.message}
+          orderId={submittedOrder.orderId}
+          paymentId={submittedOrder.paymentId}
           onClose={() => setSubmittedOrder(null)}
         />
       )}
@@ -246,12 +254,6 @@ export const AppContent: React.FC = () => {
       <Footer
         onOpenPolicy={(type) => setActivePolicy(type)}
         onOpenStory={() => setIsStoryOpen(true)}
-      />
-
-      {/* Mobile Sticky Bottom Bar */}
-      <BottomBar
-        onSelectTab={handleSelectCategory}
-        currentCategory={selectedCategory}
       />
 
     </div>
