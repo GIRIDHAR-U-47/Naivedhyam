@@ -11,9 +11,12 @@ import {
   Boxes,
   Receipt,
   Users,
-  X
+  X,
+  LogOut,
+  User
 } from 'lucide-react';
 import { useBusiness } from '../context/BusinessContext';
+import { useAuth } from '../context/AuthContext';
 import { DashboardView } from './DashboardView';
 import { OrdersView } from './OrdersView';
 import { CustomersView } from './CustomersView';
@@ -40,6 +43,8 @@ export const BusinessManager: React.FC = () => {
     resetToExcelData,
     exportDataToJson,
   } = useBusiness();
+
+  const { managerId, managerName, logout } = useAuth();
 
   const [activeTab, setActiveTab] = useState<ManagerTab>('dashboard');
   const [isResetConfirmOpen, setIsResetConfirmOpen] = useState(false);
@@ -174,6 +179,26 @@ export const BusinessManager: React.FC = () => {
               <MoreHorizontal className="w-4 h-4" />
               <span className="hidden sm:inline text-xs">More</span>
             </button>
+
+            {/* Manager Profile & Logout */}
+            <div className="flex items-center space-x-1.5 pl-1.5 border-l border-[#D9A441]/30">
+              <div className="hidden sm:flex flex-col text-right leading-none">
+                <span className="text-[11px] font-bold text-[#F2C45E] truncate max-w-[90px]">
+                  {managerId || 'Manager'}
+                </span>
+                <span className="text-[9px] text-[#FFFDF9]/60">
+                  {managerName || 'Operations'}
+                </span>
+              </div>
+              <button
+                onClick={logout}
+                title="Sign out of Manager portal"
+                className="p-1.5 sm:px-2.5 sm:py-1.5 text-xs font-semibold text-rose-200 hover:text-white bg-rose-900/40 hover:bg-rose-900/80 border border-rose-500/40 rounded-xl transition-all flex items-center space-x-1 cursor-pointer"
+              >
+                <LogOut className="w-3.5 h-3.5 text-rose-300" />
+                <span className="hidden sm:inline text-xs">Logout</span>
+              </button>
+            </div>
           </div>
         </div>
 
@@ -386,6 +411,20 @@ export const BusinessManager: React.FC = () => {
                   <span>Reset to Excel</span>
                 </button>
               </div>
+            </div>
+
+            {/* Logout Button */}
+            <div className="pt-2 border-t border-slate-100">
+              <button
+                onClick={() => {
+                  setIsMoreMenuOpen(false);
+                  logout();
+                }}
+                className="w-full p-2.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-800 text-xs font-bold flex items-center justify-center space-x-2 transition-colors cursor-pointer"
+              >
+                <LogOut className="w-4 h-4 text-rose-600" />
+                <span>Sign Out ({managerId || 'Manager'})</span>
+              </button>
             </div>
 
             <p className="text-center text-[10px] text-slate-400 pt-1">
