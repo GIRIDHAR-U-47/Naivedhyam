@@ -1,3 +1,5 @@
+![Project screenshot](banner.png)
+
 # Naivedhyam — Traditional Indian Sweets & Karam
 
 > **"Beyond Taste, A Tradition"**  
